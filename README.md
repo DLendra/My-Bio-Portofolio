@@ -2,25 +2,35 @@
 
 Source Flutter untuk proyek akhir **My Bio & Portfolio App**.
 
-## Isi proyek
+## Struktur sumber
 
 - `lib/main.dart` — source aplikasi Flutter.
-- `.github/workflows/build-apk.yml` — workflow GitHub Actions untuk membangun APK Android.
-- `build_apk.sh` — script build lokal untuk Linux/macOS dengan Flutter dan Android SDK yang sudah terpasang.
+- `assets/images/profile.jpg.base64` — foto profil formal yang akan dipakai aplikasi (JPEG tersimpan sebagai Base64).
+- `scripts/prepare_flutter_assets.py` — menyiapkan file JPEG dan mendaftarkannya sebagai Flutter asset.
+- `.github/workflows/build-apk.yml` — workflow GitHub Actions untuk build APK dan publikasi GitHub Release.
+- `build_apk.sh` — script build lokal untuk Linux/macOS dengan Flutter, Android SDK, dan Python 3.
 
-## Build APK secara otomatis melalui GitHub Actions
+Repository ini menyimpan source aplikasi dan membuat proyek Flutter Android sementara di folder `build_app/` saat proses build.
 
-1. Buat repository GitHub baru. Sesuaikan visibilitas repository dengan ketentuan tugas (instruksi tugas meminta repository Public).
-2. Ekstrak ZIP ini, lalu unggah **isi folder** ke repository, termasuk folder `.github/workflows` dan `lib`.
-3. Pastikan branch utama bernama `main`, lalu buka tab **Actions** di repository.
-4. Pilih workflow **Build Android APK**. Workflow juga berjalan otomatis setiap ada push ke branch `main`.
-5. Setelah proses selesai dengan status sukses, buka hasil run workflow tersebut.
-6. Pada bagian **Artifacts**, unduh `my-bio-portfolio-apk` lalu ekstrak ZIP hasil unduhan.
-7. File aplikasi ada di dalamnya dengan nama `app-release.apk`.
+## Build APK otomatis melalui GitHub Actions
 
-## Build lokal di Linux
+Setiap push ke branch `main` yang mengubah source aplikasi, asset, atau konfigurasi build akan menjalankan workflow **Build Android APK**. APK tersedia sebagai artifact Actions selama 14 hari.
 
-Pastikan Flutter SDK, Android SDK, dan Java 17 sudah terpasang serta diterima lisensinya. Dari direktori proyek jalankan:
+### Membuat GitHub Release
+
+Workflow juga mendukung publikasi APK sebagai asset GitHub Release:
+
+1. Buka tab **Actions** di repository.
+2. Pilih workflow **Build Android APK**.
+3. Tekan **Run workflow**.
+4. Masukkan versi release, misalnya `v1.0.1`, dan biarkan **publish_release** aktif.
+5. Jalankan workflow. Setelah build sukses, APK akan muncul di halaman **Releases** sebagai `app-release.apk`.
+
+Commit ke `main` yang pesan commit-nya memuat `[release]` juga akan memublikasikan release `v1.0.0` secara otomatis. Untuk release berikutnya, lebih aman gunakan **Run workflow** dan naikkan nomor versi.
+
+## Build lokal di Linux/macOS
+
+Pastikan Flutter SDK, Android SDK, Java 17, dan Python 3 sudah terpasang serta lisensi Android SDK sudah diterima. Dari direktori repository jalankan:
 
 ```bash
 ./build_apk.sh
@@ -34,6 +44,6 @@ build_app/build/app/outputs/flutter-apk/app-release.apk
 
 ## Catatan
 
-- Build release dari workflow ini ditujukan untuk instalasi dan pengujian langsung. Belum dikonfigurasi dengan kunci signing pribadi untuk publikasi ke Google Play Store.
-- Aplikasi memakai avatar inisial dari layanan gambar daring; saat perangkat tidak memiliki internet, aplikasi menampilkan fallback inisial `DN`.
-- Periksa kembali informasi kontak dan konten personal sebelum repository dibuat Public.
+- Release APK ditujukan untuk instalasi dan pengujian langsung, belum dikonfigurasi dengan kunci signing pribadi untuk publikasi Google Play Store.
+- Foto profil disimpan sebagai asset lokal, sehingga tidak memerlukan layanan gambar eksternal atau koneksi internet untuk menampilkannya.
+- Periksa kembali informasi kontak dan konten personal sebelum mengubah visibilitas repository menjadi Public. Ikuti ketentuan visibilitas dari dosen saat pengumpulan.

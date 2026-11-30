@@ -2,11 +2,28 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Versi GitHub Release (contoh: v1.0.0)"
+        required: true
+        type: string
+        default: "v1.0.0"
+      publish_release:
+        description: "Buat atau perbarui GitHub Release dan unggah APK"
+        required: true
+        type: boolean
+        default: true
   push:
     branches: [main]
+    paths:
+      - "lib/**"
+      - "assets/**"
+      - "scripts/**"
+      - ".github/workflows/build-apk.yml"
+      - "build_apk.sh"
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build-android:
@@ -19,7 +36,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: temurin
-          java-version: '17'
+          java-version: "17"
 
       - name: Set up Flutter
         uses: subosito/flutter-action@v2
@@ -31,6 +48,7 @@ jobs:
         run: |
           flutter create --platforms=android --org id.dionnalendra --project-name my_bio_app build_app
           cp lib/main.dart build_app/lib/main.dart
+          python3 scripts/prepare_flutter_assets.py build_app
 
       - name: Build release APK
         working-directory: build_app
@@ -45,3 +63,16 @@ jobs:
           path: build_app/build/app/outputs/flutter-apk/app-release.apk
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish GitHub Release
+        if: ${{ (github.event_name == 'push' && contains(github.event.head_commit.message, '[release]')) || (github.event_name == 'workflow_dispatch' && inputs.publish_release) }}
+        uses: softprops/action-gh-release@v3.0.4
+        with:
+          tag_name: ${{ inputs.release_tag || 'v1.0.0' }}
+          name: "My Bio & Portfolio ${{ inputs.release_tag || 'v1.0.0' }}"
+          target_commitish: ${{ github.sha }}
+          body: "APK Android untuk My Bio & Portfolio App karya Dion Nalendra."
+          generate_release_notes: true
+          fail_on_unmatched_files: true
+          files: build_app/build/app/outputs/flutter-apk/app-release.apk
+          make_latest: true

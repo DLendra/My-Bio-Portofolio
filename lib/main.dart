@@ -12,7 +12,7 @@ class ProfilDiri {
   final String nama;
   final String julukan;
   final String bio;
-  final String fotoUrl;
+  final String fotoAsset;
   final List<String> daftarHobi;
   final String asalKota;
 
@@ -20,7 +20,7 @@ class ProfilDiri {
     required this.nama,
     required this.julukan,
     required this.bio,
-    required this.fotoUrl,
+    required this.fotoAsset,
     required this.daftarHobi,
     required this.asalKota,
   });
@@ -75,8 +75,7 @@ class _HalamanUtamaState extends State<HalamanUtama> {
         'mempelajari teknologi baru, mencari informasi, dan memecahkan '
         'masalah. Saat ini saya terus mengembangkan kemampuan agar dapat '
         'membangun aplikasi yang bermanfaat dan bekerja dengan baik dalam tim.',
-    fotoUrl:
-        'https://api.dicebear.com/9.x/initials/png?seed=Dion%20Nalendra&backgroundColor=263238&textColor=ffffff',
+    fotoAsset: 'assets/images/profile.jpg',
     daftarHobi: [
       'Mobile Development',
       'Flutter',
@@ -137,8 +136,8 @@ class _HalamanUtamaState extends State<HalamanUtama> {
                     radius: 54,
                     backgroundColor: Colors.white,
                     child: ClipOval(
-                      child: Image.network(
-                        dataSaya.fotoUrl,
+                      child: Image.asset(
+                        dataSaya.fotoAsset,
                         width: 104,
                         height: 104,
                         fit: BoxFit.cover,
