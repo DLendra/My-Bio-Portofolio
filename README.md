@@ -2,10 +2,21 @@
 
 Source Flutter untuk proyek akhir **My Bio & Portfolio App**.
 
+## Screenshot Aplikasi
+
+Berikut dua tangkapan layar aplikasi pada perangkat Android. Screenshot pertama menampilkan halaman utama portfolio, sedangkan screenshot kedua memperlihatkan tampilan setelah tombol motivasi dan apresiasi digunakan.
+
+<p align="center">
+  <img src="assets/screenshots/portfolio-home.webp" alt="Tampilan utama My Bio & Portfolio App" width="280" />
+  <img src="assets/screenshots/portfolio-interaction.webp" alt="Tampilan aplikasi setelah interaksi motivasi dan apresiasi" width="280" />
+</p>
+
 ## Struktur sumber
 
 - `lib/main.dart` — source aplikasi Flutter.
-- `assets/images/profile.jpg.base64` — foto profil formal yang akan dipakai aplikasi (JPEG tersimpan sebagai Base64).
+- `assets/images/profile.jpg` — foto profil formal yang dipakai aplikasi.
+- `assets/screenshots/portfolio-home.webp` — screenshot halaman utama aplikasi.
+- `assets/screenshots/portfolio-interaction.webp` — screenshot setelah pengguna mencoba fitur interaktif.
 - `scripts/prepare_flutter_assets.py` — menyiapkan file JPEG dan mendaftarkannya sebagai Flutter asset.
 - `.github/workflows/build-apk.yml` — workflow GitHub Actions untuk build APK dan publikasi GitHub Release.
 - `build_apk.sh` — script build lokal untuk Linux/macOS dengan Flutter, Android SDK, dan Python 3.
@@ -23,7 +34,7 @@ Workflow juga mendukung publikasi APK sebagai asset GitHub Release:
 1. Buka tab **Actions** di repository.
 2. Pilih workflow **Build Android APK**.
 3. Tekan **Run workflow**.
-4. Masukkan versi release, misalnya `v1.0.1`, dan biarkan **publish_release** aktif.
+4. Masukkan versi release, misalnya `v1.0.1`, dan biarkan `publish_release` aktif.
 5. Jalankan workflow. Setelah build sukses, APK akan muncul di halaman **Releases** sebagai `app-release.apk`.
 
 Commit ke `main` yang pesan commit-nya memuat `[release]` juga akan memublikasikan release `v1.0.0` secara otomatis. Untuk release berikutnya, lebih aman gunakan **Run workflow** dan naikkan nomor versi.
@@ -46,4 +57,4 @@ build_app/build/app/outputs/flutter-apk/app-release.apk
 
 - Release APK ditujukan untuk instalasi dan pengujian langsung, belum dikonfigurasi dengan kunci signing pribadi untuk publikasi Google Play Store.
 - Foto profil disimpan sebagai asset lokal, sehingga tidak memerlukan layanan gambar eksternal atau koneksi internet untuk menampilkannya.
-- Periksa kembali informasi kontak dan konten personal sebelum mengubah visibilitas repository menjadi Public. Ikuti ketentuan visibilitas dari dosen saat pengumpulan.
+- Repository ini bersifat Public sesuai ketentuan tugas. Pastikan informasi kontak dan konten personal memang boleh ditampilkan secara terbuka.
